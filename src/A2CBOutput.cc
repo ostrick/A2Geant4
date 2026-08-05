@@ -216,7 +216,7 @@ void A2CBOutput::WriteHit(G4HCofThisEvent* HitsColl){
 	fpveto[ii]=hit->GetParticle();
       }
     }
-    if(hc->GetName().contains("A2MWPCSD")){
+    if(G4StrUtil::contains(hc->GetName(), "A2MWPCSD")){
       // fnmwpc=hc_nhits;
       for(Int_t ii=0;ii<hc_nhits;ii++){
 	A2Hit* hit=static_cast<A2Hit*>(hc->GetHit(ii));

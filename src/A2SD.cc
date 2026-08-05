@@ -74,15 +74,15 @@ G4bool A2SD::ProcessHits(G4Step* aStep,G4TouchableHistory*)
   //TAPS volume  is contained in COVR which is the multiple placed volume!
   //For PbWO4 they have an additional Copy Number which should be added on to the COVR volume
   //if(volume->GetName().contains("TAPS")||volume->GetName().contains("PbWO"))id=mothervolume->GetCopyNo()+volume->GetCopyNo();
-  if(mothervolume->GetName().contains("COVR"))id=mothervolume->GetCopyNo()+volume->GetCopyNo();
+  if(G4StrUtil::contains(mothervolume->GetName(), "COVR"))id=mothervolume->GetCopyNo()+volume->GetCopyNo();
   else id = volume->GetCopyNo();
   //seperate ADC gates for TAPS
-  if(mothervolume->GetName().contains("COVR")){if (aStep->GetPreStepPoint()->GetGlobalTime()>2000*ns) return false; }
+  if(G4StrUtil::contains(mothervolume->GetName(), "COVR")){if (aStep->GetPreStepPoint()->GetGlobalTime()>2000*ns) return false; }
   //long ADC gate for TPC to record electron drift
-  if(volume->GetName().contains("Anode")){ if (aStep->GetPreStepPoint()->GetGlobalTime()>2*ms) return false; }
+  if(G4StrUtil::contains(volume->GetName(), "Anode")){ if (aStep->GetPreStepPoint()->GetGlobalTime()>2*ms) return false; }
   else if (aStep->GetPreStepPoint()->GetGlobalTime()>600*ns)return false;
 
-  if(volume->GetName().contains("PhysiHe")) return false;
+  if(G4StrUtil::contains(volume->GetName(), "PhysiHe")) return false;
   //add analagous declaration for TPC? Or create PhysiHe for TPC?
 
   // energy correction for non-linearity in plastic scintillators
@@ -135,18 +135,18 @@ G4bool A2SD::ProcessHits(G4Step* aStep,G4TouchableHistory*)
     // set more realistic hit times
     G4double time = aStep->GetPreStepPoint()->GetGlobalTime();
     //do something here to fix time for Anode hits???
-    if (volume->GetName().contains("TAPS"))
+    if (G4StrUtil::contains(volume->GetName(), "TAPS"))
     {
       if (edep/MeV > 4. && time < (*fCollection)[fhitID[id]]->GetTime())
         (*fCollection)[fhitID[id]]->SetTime(time);
     }
-    else if (volume->GetName().contains("CRYSTAL"))
+    else if (G4StrUtil::contains(volume->GetName(), "CRYSTAL"))
     {
       if (edep/MeV > 2. && time < (*fCollection)[fhitID[id]]->GetTime())
         (*fCollection)[fhitID[id]]->SetTime(time);
     }
     //TPC stuff: take average time to actually do some Time Projecting
-    else if (volume->GetName().contains("Anode")) //play with anode times
+    else if (G4StrUtil::contains(volume->GetName(), "Anode")) //play with anode times
     {
       hitTimes[id].push_back(time);
       avgTime[id]=accumulate(hitTimes[id].begin(), hitTimes[id].end(),0)/hitTimes[id].size();
@@ -202,4 +202,3 @@ void A2SD::DrawAll()
 
 void A2SD::PrintAll()
 {} 
-
