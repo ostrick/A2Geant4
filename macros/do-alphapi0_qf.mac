@@ -1,0 +1,51 @@
+#
+#####Pre-Initialisation
+#Choose a physics list, for a full listing type /A2/physics/ListPhysics
+#/A2/physics/Physics QGSP_BIC
+#/A2/physics/Physics QGSP_BERT_CHIPS
+###### Standard sind:
+###### QGSP_BERT + OpticalPhysics + G4EmLivermorePhysics + G4FastSimulationPhysics
+####Initialise
+# /A2/physics/CutEl 0.1 mm
+#/A2/physics/CutsAll 0.1 mm
+#alle Teilchen default 
+#/A2/physics/SetRegion CB
+#/A2/physics/RegionCut  0.1 mm
+#/A2/physics/SetRegion TAPS
+#/A2/physics/RegionCut  0.1 mm
+#/A2/physics/SetRegion TAPSV
+#/A2/physics/RegionCut 0.01 mm
+#/A2/physics/SetRegion PID
+#/A2/physics/RegionCut 0.01 mm
+#/A2/physics/SetRegion MWPC
+#/A2/physics/RegionCut 0.1 mm
+
+
+
+#/run/setCut 0.1 mm
+
+#/run/setCutForRegion CB 0.1 mm
+#/run/setCutForAGivenParticle gamma 0.1 mm
+#/run/setCutForAGivenParticle e-    0.01 mm
+#/run/setCutForAGivenParticle e+    0.01 mm
+#/run/setCutForAGivenParticle proton 0.1 mm
+
+#/run/verbose 1
+/run/initialize
+
+
+##the initial random number seed
+/A2/generator/Seed 1111111
+
+#Set the number of particles to be tracked from the input ntuple
+/A2/generator/NToBeTracked 2
+#give the indexes of the particles to be tracked
+#(have a look at the branch names in the input file)
+/A2/generator/Track 1
+/A2/generator/Track 2
+#/A2/generator/Track 3
+#Open the file and set up the ntuple for reading
+/A2/generator/InputFile /home/ostrick/Work/AcquMC/AcquMC-Output/4He-pi0-qf.root
+#####Output
+#Open the output file for writing
+/A2/event/setOutputFile /home/ostrick/A2/Simulation/Geant-Out/Geant-4He-pi0-qf.root

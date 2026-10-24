@@ -45,7 +45,7 @@
 /A2/generator/Track 2
 #/A2/generator/Track 3
 #Open the file and set up the ntuple for reading
-/A2/generator/InputFile /home/ostrick/A2/Simulation/AcquMC-Output/AcquMC-140-700.root
+/A2/generator/InputFile /home/ostrick/Work/AcquMC/AcquMC-Output/4He-pi0.root
 #####Output
 #Open the output file for writing
-/A2/event/setOutputFile /home/ostrick/A2/Simulation/Geant-Out/Geant-140-700.root
+/A2/event/setOutputFile /home/ostrick/A2/Simulation/Geant-Out/Geant-4He-pi0.root
