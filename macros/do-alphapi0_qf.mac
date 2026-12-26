@@ -38,14 +38,14 @@
 /A2/generator/Seed 1111111
 
 #Set the number of particles to be tracked from the input ntuple
-/A2/generator/NToBeTracked 2
+/A2/generator/NToBeTracked 3
 #give the indexes of the particles to be tracked
 #(have a look at the branch names in the input file)
 /A2/generator/Track 1
 /A2/generator/Track 2
-#/A2/generator/Track 3
+/A2/generator/Track 3
 #Open the file and set up the ntuple for reading
-/A2/generator/InputFile /home/ostrick/Work/AcquMC/AcquMC-Output/4He-pi0-qf.root
+/A2/generator/InputFile /home/ostrick/Work/AcquMC/AcquMC-Output/4He-pi0-qf150p.root
 #####Output
 #Open the output file for writing
-/A2/event/setOutputFile /home/ostrick/A2/Simulation/Geant-Out/Geant-4He-pi0-qf.root
+/A2/event/setOutputFile /home/ostrick/A2/Simulation/Geant-Out/Geant-4He-pi0-qf150p.root
